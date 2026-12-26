@@ -1,35 +1,19 @@
-### Ziyad Anwar
+Building local-first Android audio pipelines, host-to-device networking utilities, and deterministic desktop systems software.
 
-Systems and Android engineer focused on low-latency mobile audio, host-to-device networking, and local-first utilities.
+## Projects
 
----
+### [Transcript](https://github.com/Kanekiken20/Transcript) *(LiveBilingual)* — Kotlin · Jetpack Compose · Android SDK 29–35
 
-### Selected Open Source
+Standalone, account-free Android app for real-time mixed Arabic/English (RTL/LTR) verbatim live transcription and floating captions without vendor lock-in.
 
-| Project | Stack | Focus |
-| --- | --- | --- |
-| [**LiveBilingual (`Transcript`)**](https://github.com/Kanekiken20/Transcript) | Kotlin · Jetpack Compose · Android SDK 29–35 | Account-free, BYOK real-time mixed Arabic/English (RTL/LTR) live transcription & floating captions over multi-engine WebSocket failover (`Gemini Live`, `Soniox`, `Deepgram`), `AudioPlaybackCapture` + `MediaProjection`, Android Keystore (`AES-256-GCM`), and crash-safe JSONL logs. |
-| [**USBNetBridge**](https://github.com/Kanekiken20/USBNetBridge) | C# · .NET 8 WPF · Android ADB · Rust `gnirehtet` | Zero-root Windows-to-Android USB-C reverse tethering over wired Ethernet with an Ethernet-only routing guard, in-process `127.0.0.1` loopback telemetry proxy (>1 Gbps), and Windows Job Object deterministic teardown. |
+- **Dual-source PCM capture & multi-engine failover:** Streams microphone and internal device audio (`AudioPlaybackCapture` + `MediaProjection`) via [`AudioCaptureManager.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/audio/AudioCaptureManager.kt) and [`PcmRingBuffer.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/PcmRingBuffer.kt) across bring-your-own-key WebSocket adapters (Gemini Live, Soniox, Deepgram) in [`FailoverTranscriptionClient.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/transcription/FailoverTranscriptionClient.kt).
+- **Bidi overlay & local-first security:** Native `WindowManager` click-through floating captions with RTL/LTR formatting ([`BidiHelper.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/BidiHelper.kt), [`FloatingCaptionOverlay.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/overlay/FloatingCaptionOverlay.kt)), hardware-backed Android Keystore `AES-256-GCM` ([`KeystoreCipher.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/KeystoreCipher.kt)), and crash-safe append-only JSONL storage ([`SessionStorage.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/storage/SessionStorage.kt)).
+- **Verification & CI:** Unit tests for bidi layout, ring buffer, storage, and WebSocket parsing ([`app/src/test`](https://github.com/Kanekiken20/Transcript/tree/main/app/src/test)) plus automated APK builds ([`build-apk.yml`](https://github.com/Kanekiken20/Transcript/blob/main/.github/workflows/build-apk.yml)).
 
----
+### [USBNetBridge](https://github.com/Kanekiken20/USBNetBridge) — C# · .NET 8 WPF · Android ADB · Rust `gnirehtet`
 
-### Engineering Principles
+Native Windows 10/11 desktop app and CLI for sharing a PC's wired Ethernet connection with an Android device over USB-C reverse tethering with zero root.
 
-- **Zero-account, local-first by default** — credentials stay in hardware-backed storage (`Android Keystore`), binaries are SHA-256 verified from upstream releases, and sessions persist cleanly on disk.
-- **Deterministic lifecycle & teardown** — explicit foreground-service ordering (`MediaProjection`), Windows Job Objects (`KILL_ON_JOB_CLOSE`), and automatic routing-metric restoration.
-- **Signal over bloat** — pure Kotlin/Compose (`zero NDK`) cores and zero-NuGet reproducible build scripts.
-
----
-
-### Stack
-
-- **Systems & Desktop:** C#, .NET 8, WPF, PowerShell, Windows Job Objects / Networking APIs
-- **Mobile & Audio:** Kotlin, Jetpack Compose, Android `AudioPlaybackCapture`, `MediaProjection`, `WindowManager` overlays, RTL/LTR `BidiFormatter`
-- **Protocols & Tooling:** WebSockets, ADB USB reverse tunneling, GitHub Actions CI
-
----
-
-### Contact
-
-- Email: [goku8312017outlooks@gmail.com](mailto:goku8312017outlooks@gmail.com)
-- GitHub: [@Kanekiken20](https://github.com/Kanekiken20)
+- **Ethernet-only routing guard:** [`EthernetGuardService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/EthernetGuardService.cs) verifies the active wired NIC and default IPv4 route, pauses on Wi-Fi fallback, and supports session-scoped metric priority with automatic restoration.
+- **In-process telemetry & deterministic teardown:** Async `127.0.0.1` loopback proxy ([`TelemetryProxyService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/TelemetryProxyService.cs)) without external packet-capture drivers, Windows Job Object process isolation (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` in [`JobObjectManager.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/JobObjectManager.cs)), and SHA-256 verified upstream binary provisioning ([`BinaryProvisionerService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/BinaryProvisionerService.cs)).
+- **Verification & CI:** Automated engine and startup test suite ([`tests/USBNetBridge.Tests`](https://github.com/Kanekiken20/USBNetBridge/blob/main/tests/USBNetBridge.Tests/Program.cs)) built and run via GitHub Actions ([`ci.yml`](https://github.com/Kanekiken20/USBNetBridge/blob/main/.github/workflows/ci.yml)).
