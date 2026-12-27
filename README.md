@@ -1,19 +1,21 @@
-Building local-first Android audio pipelines, host-to-device networking utilities, and deterministic desktop systems software.
+## Selected Work
 
-## Projects
+### [Transcript](https://github.com/Kanekiken20/Transcript) &nbsp; [![Build LiveBilingual APK](https://github.com/Kanekiken20/Transcript/actions/workflows/build-apk.yml/badge.svg)](https://github.com/Kanekiken20/Transcript/actions/workflows/build-apk.yml)
 
-### [Transcript](https://github.com/Kanekiken20/Transcript) *(LiveBilingual)* — Kotlin · Jetpack Compose · Android SDK 29–35
+`Kotlin` · `Jetpack Compose` · `Android SDK 29–35` · [Latest APK](https://github.com/Kanekiken20/Transcript/releases/latest)
 
-Standalone, account-free Android app for real-time mixed Arabic/English (RTL/LTR) verbatim live transcription and floating captions without vendor lock-in.
+Standalone, account-free Android app for real-time mixed Arabic/English (RTL/LTR) verbatim transcription and click-through floating captions.
 
-- **Dual-source PCM capture & multi-engine failover:** Streams microphone and internal device audio (`AudioPlaybackCapture` + `MediaProjection`) via [`AudioCaptureManager.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/audio/AudioCaptureManager.kt) and [`PcmRingBuffer.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/PcmRingBuffer.kt) across bring-your-own-key WebSocket adapters (Gemini Live, Soniox, Deepgram) in [`FailoverTranscriptionClient.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/transcription/FailoverTranscriptionClient.kt).
-- **Bidi overlay & local-first security:** Native `WindowManager` click-through floating captions with RTL/LTR formatting ([`BidiHelper.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/BidiHelper.kt), [`FloatingCaptionOverlay.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/overlay/FloatingCaptionOverlay.kt)), hardware-backed Android Keystore `AES-256-GCM` ([`KeystoreCipher.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/core/KeystoreCipher.kt)), and crash-safe append-only JSONL storage ([`SessionStorage.kt`](https://github.com/Kanekiken20/Transcript/blob/main/app/src/main/java/com/livebilingual/app/storage/SessionStorage.kt)).
-- **Verification & CI:** Unit tests for bidi layout, ring buffer, storage, and WebSocket parsing ([`app/src/test`](https://github.com/Kanekiken20/Transcript/tree/main/app/src/test)) plus automated APK builds ([`build-apk.yml`](https://github.com/Kanekiken20/Transcript/blob/main/.github/workflows/build-apk.yml)).
+- **Dual-source audio capture** — Streams mic and internal device audio (`AudioPlaybackCapture` + `MediaProjection`) via a bounded PCM ring buffer.
+- **Provider-agnostic failover** — Routes BYOK WebSocket transcription across Gemini Live, Soniox, and Deepgram without vendor lock-in.
+- **Local-first security** — Hardware-backed Android Keystore (`AES-256-GCM`), credential scrubbing, and crash-safe append-only JSONL logs.
 
-### [USBNetBridge](https://github.com/Kanekiken20/USBNetBridge) — C# · .NET 8 WPF · Android ADB · Rust `gnirehtet`
+### [USBNetBridge](https://github.com/Kanekiken20/USBNetBridge) &nbsp; [![Build and Test](https://github.com/Kanekiken20/USBNetBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Kanekiken20/USBNetBridge/actions/workflows/ci.yml)
 
-Native Windows 10/11 desktop app and CLI for sharing a PC's wired Ethernet connection with an Android device over USB-C reverse tethering with zero root.
+`C#` · `.NET 8 (WPF & CLI)` · `Win32 / ADB`
 
-- **Ethernet-only routing guard:** [`EthernetGuardService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/EthernetGuardService.cs) verifies the active wired NIC and default IPv4 route, pauses on Wi-Fi fallback, and supports session-scoped metric priority with automatic restoration.
-- **In-process telemetry & deterministic teardown:** Async `127.0.0.1` loopback proxy ([`TelemetryProxyService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/TelemetryProxyService.cs)) without external packet-capture drivers, Windows Job Object process isolation (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` in [`JobObjectManager.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/JobObjectManager.cs)), and SHA-256 verified upstream binary provisioning ([`BinaryProvisionerService.cs`](https://github.com/Kanekiken20/USBNetBridge/blob/main/src/USBNetBridge.Engine/Services/BinaryProvisionerService.cs)).
-- **Verification & CI:** Automated engine and startup test suite ([`tests/USBNetBridge.Tests`](https://github.com/Kanekiken20/USBNetBridge/blob/main/tests/USBNetBridge.Tests/Program.cs)) built and run via GitHub Actions ([`ci.yml`](https://github.com/Kanekiken20/USBNetBridge/blob/main/.github/workflows/ci.yml)).
+Native Windows 10/11 desktop app and CLI for sharing a PC's wired Ethernet connection with Android over USB-C reverse tethering without root.
+
+- **Ethernet-only routing guard** — Verifies active wired NIC routing, pauses on Wi-Fi fallback, and restores interface metrics on teardown.
+- **In-process loopback telemetry** — Proxies `127.0.0.1` traffic between ADB and the upstream `gnirehtet` relay without packet-capture drivers.
+- **Deterministic zero-orphan teardown** — Isolates managed processes inside Windows Job Objects (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`) with SHA-256 binary verification.
