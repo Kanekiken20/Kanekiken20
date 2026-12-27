@@ -1,6 +1,16 @@
-Building native Android and Windows tools with explicit lifecycle guarantees, zero cloud lock-in, and minimal runtime dependencies.
+Building native Android, Windows, and cross-platform CLI tools with explicit lifecycle guarantees, zero cloud lock-in, and minimal runtime dependencies.
 
 ## Selected Work
+
+### [mcp-mux](https://github.com/Kanekiken20/mcp-mux)
+
+*TypeScript · Node.js 20+ (Zero Runtime Dependencies) · Windows / Linux / macOS · [Latest Release](https://github.com/Kanekiken20/mcp-mux/releases/latest)*
+
+Local Model Context Protocol (MCP) multiplexer, crash-resilient `stdio` supervisor, and 3-tool lazy router that eliminates tool-schema context bloat and multi-session process explosion.
+
+- **3-tool lazy router** — Exposes `mcp_search`, `mcp_describe`, and `mcp_call` (plus optional `pinnedTools`) instead of dumping 50+ upstream schemas on every LLM turn.
+- **Shared authenticated daemon** — Multiplexes concurrent client shims over POSIX Unix sockets (`0600`) or Windows named pipes with bind-first per-daemon auth tokens.
+- **Crash-resilient supervision** — Automatic exponential backoff, circuit breaking, MCP re-initialization, and OS-native process-tree teardown across Windows, Linux, and macOS.
 
 ### [Transcript](https://github.com/Kanekiken20/Transcript)
 
